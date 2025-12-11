@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Navigation Test</title>
+</head>
+<body>
+    <h1>Navigation Test</h1>
+    <p>Current URL: <span id="url"></span></p>
+    <p>History Length: <span id="history"></span></p>
+
+    <button onclick="testNavigate()">Navigate to /academies</button>
+    <button onclick="window.history.back()">Go Back</button>
+
+    <script>
+        function updateInfo() {
+            document.getElementById('url').textContent = window.location.pathname;
+            document.getElementById('history').textContent = window.history.length;
+        }
+
+        function testNavigate() {
+            window.history.pushState({}, '', '/academies');
+            updateInfo();
+        }
+
+        window.addEventListener('popstate', updateInfo);
+        updateInfo();
+    </script>
+</body>
+</html>

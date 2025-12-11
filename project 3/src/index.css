@@ -1,0 +1,147 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-primary-50: #f0f7ff;
+  --color-primary-100: #e0effe;
+  --color-primary-200: #bae0fd;
+  --color-primary-300: #7dc7fc;
+  --color-primary-400: #38a8f8;
+  --color-primary-500: #0e8de9;
+  --color-primary-600: #0271c7;
+  --color-primary-700: #065a9e;
+  --color-primary-800: #0a4d83;
+  --color-primary-900: #0d416d;
+  
+  --color-secondary-50: #f5f7fa;
+  --color-secondary-100: #ebeef3;
+  --color-secondary-200: #d2d9e5;
+  --color-secondary-300: #acb9cd;
+  --color-secondary-400: #8092ae;
+  --color-secondary-500: #5f7493;
+  --color-secondary-600: #495b79;
+  --color-secondary-700: #3b4a64;
+  --color-secondary-800: #334054;
+  --color-secondary-900: #2d3648;
+  
+  --color-accent-50: #fef4ee;
+  --color-accent-100: #fde6d8;
+  --color-accent-200: #fac9b0;
+  --color-accent-300: #f7a57d;
+  --color-accent-400: #f37945;
+  --color-accent-500: #ef5921;
+  --color-accent-600: #dc3c14;
+  --color-accent-700: #b62a14;
+  --color-accent-800: #922318;
+  --color-accent-900: #781f18;
+}
+
+@layer base {
+  html {
+    font-family: 'Noto Sans KR', sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-white text-gray-900 antialiased;
+    letter-spacing: 0.02em;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-medium leading-tight;
+    letter-spacing: 0.02em;
+  }
+  
+  h1 {
+    @apply text-4xl md:text-5xl;
+  }
+  
+  h2 {
+    @apply text-3xl md:text-4xl;
+  }
+  
+  h3 {
+    @apply text-2xl md:text-3xl;
+  }
+
+  p {
+    @apply leading-relaxed;
+    letter-spacing: 0.02em;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center px-4 py-2 rounded-md font-medium transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2;
+  }
+  
+  .btn-primary {
+    @apply bg-[color:var(--color-primary-500)] text-white hover:bg-[color:var(--color-primary-600)] focus:ring-[color:var(--color-primary-500)];
+  }
+  
+  .btn-secondary {
+    @apply bg-[color:var(--color-secondary-100)] text-[color:var(--color-secondary-800)] hover:bg-[color:var(--color-secondary-200)] focus:ring-[color:var(--color-secondary-400)];
+  }
+  
+  .card {
+    @apply bg-white rounded-xl shadow-sm overflow-hidden transition-all duration-300 hover:shadow-md;
+  }
+  
+  .container-custom {
+    @apply px-4 mx-auto max-w-7xl sm:px-6 lg:px-8;
+  }
+}
+
+/* Animation utilities */
+.fade-in {
+  animation: fadeIn 0.5s ease-in-out;
+}
+
+.slide-up {
+  animation: slideUp 0.5s ease-out;
+}
+
+/* Force modal to be on top of everything */
+.modal-overlay {
+  z-index: 2147483647 !important;
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-height: 100vh !important;
+  min-width: 100vw !important;
+}
+
+.modal-content {
+  z-index: 2147483647 !important;
+  position: relative !important;
+  max-height: 90vh !important;
+  overflow-y: auto !important;
+  margin: auto !important;
+}
+
+.slide-in-right {
+  animation: slideInRight 0.5s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { transform: translateY(20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes slideInRight {
+  from { transform: translateX(20px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Supabase Auth</title>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+    <h1>Supabase Auth Test</h1>
+    <div id="result"></div>
+
+    <script>
+        const supabaseUrl = 'https://gzawtadgucvxrrmuevez.supabase.co';
+        const supabaseKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imd6YXd0YWRndWN2eHJybXVldmV6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjQxNDcwMDksImV4cCI6MjA3OTcyMzAwOX0.X9OGwoFz7etWtxx2GIixf7oUFpbBLIQAHTfBHLMpRh8';
+
+        const { createClient } = supabase;
+        const client = createClient(supabaseUrl, supabaseKey, {
+            auth: {
+                autoRefreshToken: true,
+                persistSession: true,
+                detectSessionInUrl: false
+            }
+        });
+
+        async function testLogin() {
+            const resultDiv = document.getElementById('result');
+            resultDiv.innerHTML = 'Testing login...';
+
+            try {
+                const { data, error } = await client.auth.signInWithPassword({
+                    email: 'dannyc0625@gmail.com',
+                    password: 'admin123'
+                });
+
+                if (error) {
+                    resultDiv.innerHTML = `<pre style="color: red;">ERROR:\n${JSON.stringify(error, null, 2)}</pre>`;
+                } else {
+                    resultDiv.innerHTML = `<pre style="color: green;">SUCCESS:\nUser ID: ${data.user.id}\nEmail: ${data.user.email}</pre>`;
+                }
+            } catch (err) {
+                resultDiv.innerHTML = `<pre style="color: red;">EXCEPTION:\n${err.message}\n${err.stack}</pre>`;
+            }
+        }
+
+        testLogin();
+    </script>
+</body>
+</html>
